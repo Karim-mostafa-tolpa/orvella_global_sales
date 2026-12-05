@@ -1,0 +1,23 @@
+ORVELLA GLOBAL SALES DASHBOARD - HOW TO RUN
+
+Project uses Flask, SQLite, HTML, CSS, JavaScript and amCharts 5.
+
+1. Install Python 3 if it is not already installed.
+2. Open a terminal in the orvella_reworked folder.
+3. Install Flask by running:
+   pip install -r requirements.txt
+4. Build the SQLite database from the supplied CSV:
+   python create_db.py
+5. Start the Flask application:
+   python app.py
+6. Open this address in a browser:
+   http://127.0.0.1:7000/
+
+Keep the terminal window open while using the dashboard.
+The browser needs internet access to load amCharts 5 from its CDN.
+The source CSV is stored in data/sales_data.csv.
+
+DATA NOTES
+The supplied CSV does not specify its original source or currency.
+City is treated as a reported sales location, not a verified branch.
+The data ends on 2025-06-19, so 2025 is only a partial year.

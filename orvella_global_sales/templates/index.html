@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orvella | Global Sales</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">ORVELLA · SALES INTELLIGENCE</p>
+      <h1>Global Sales Dashboard</h1>
+      <p class="subtitle">Explore sales, profit and product performance across reported locations.</p>
+    </div>
+    <div class="filters">
+      <label>Year<select id="year-filter"><option value="all">All years</option></select></label>
+      <label>Country<select id="country-filter"><option value="all">All countries</option></select></label>
+      <label>Category<select id="category-filter"><option value="all">All categories</option></select></label>
+      <button id="reset-button">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+    <section class="charts">
+      <article class="panel large"><h2>Monthly Revenue and Profit</h2><div id="monthly-chart" class="chart"></div></article>
+      <article class="panel"><h2>Revenue by Quarter</h2><div id="quarterly-chart" class="chart"></div></article>
+      <article class="panel"><h2>Revenue and Profit by Category</h2><div id="category-chart" class="chart"></div></article>
+      <article class="panel"><h2>Revenue by Country</h2><div id="country-chart" class="chart"></div></article>
+      <article class="panel"><h2>Top 10 Products by Revenue</h2><div id="products-chart" class="chart"></div></article>
+      <article class="panel large"><h2>Discount and Profit by Order</h2><div id="discount-chart" class="chart"></div></article>
+    </section>
+    <p class="data-note">Dataset currency and original source are not specified in the supplied CSV. City is shown as a reported sales location, not a verified branch.</p>
+    <p id="error-message" class="error" hidden></p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
